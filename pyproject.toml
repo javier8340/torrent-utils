@@ -1,0 +1,59 @@
+[project]
+name = "torrent-utils"
+version = "0.1.0"
+description = "CLI tool for searching and downloading resources with styled terminal output"
+authors = [
+    { name = "Javiergg", email = "jgg8340@gmail.com" }
+]
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+dependencies = [
+    "requests>=2.31.0",
+    "beautifulsoup4>=4.12.2",
+    "rich>=13.7.0",
+    "InquirerPy>=0.3.3",
+    "deluge-client>=1.10.2"
+
+]
+
+[project.urls]
+Homepage = "https://github.com/javier8340/torrent-utils"
+Repository = "https://github.com/javier8340/torrent-utils"
+
+[project.scripts]
+terminal-downloader = "main:main"
+upload-torrent = "deluge:main"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+
+# -------------------------
+# Tooling
+# -------------------------
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+select = ["E", "F", "I", "UP", "B"]
+ignore = []
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_configs = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+disallow_any_generics = true
+no_implicit_optional = true
+check_untyped_defs = true
+
+[tool.setuptools]
+py-modules = ["deluge"]
